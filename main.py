@@ -24,6 +24,9 @@ Koya is the trick: grind 100 g prawn crackers with 5 fried garlic cloves; sprink
 
 
 def main() -> None:
+    # The gate scores only UTF-8 text of 1 to 1000 characters.
+    if not 1 <= len(RECIPE) <= 1000:
+        raise ValueError(f"recipe is {len(RECIPE)} chars, outside the 1-1000 gate")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
